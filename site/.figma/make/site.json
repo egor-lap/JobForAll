@@ -1,0 +1,10 @@
+{
+  "description": "AI-powered resume analyzer that helps job seekers assess role fit, identify missing skills, and improve their resumes with actionable recommendations.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
