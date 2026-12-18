@@ -1,43 +1,44 @@
 # figma-make-app
 
-React + Vite + Tailwind CSS project running inside Figma Make.
+Проект на React + Vite + Tailwind CSS, запущенный внутри Figma Make.
 
-## Development Server
+## Сервер разработки
 
-A Vite development server is **already running** on `$PORT` (default 8443). You don't need to start it manually.
+Сервер разработки Vite **уже запущен** на порту `$PORT` (по умолчанию 8443). Запускать его вручную не нужно.
 
-- Preview URL: The user can access the running app through the preview panel
-- Hot reload: Changes to source files are reflected immediately
+- Preview URL: пользователь может открыть запущенное приложение через панель предпросмотра
+- Hot reload: изменения в исходных файлах отображаются мгновенно
 
-## Project Structure
+## Структура проекта
 
-This is the canonical project structure. Start with task-relevant files below. Only follow imports or inspect other files when required, when a documented path is missing, or when the repository contradicts this guide.
+Это каноническая структура проекта. Начинайте с файлов, относящихся к задаче ниже. Переходите по импортам или изучайте другие файлы только при необходимости — если указанный в документации путь отсутствует или если репозиторий противоречит этому руководству.
 
-- `src/main.tsx` - React entrypoint; imports `src/index.css` and mounts `src/App.tsx` into the `#root` element
-- `src/App.tsx` - Primary application component and the usual starting point for UI work
-- `src/index.css` - Global CSS entrypoint and Tailwind CSS v4 import
-- `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.tsx`
-- `package.json` - Project dependencies and the Vite build, development, preview, and formatting scripts
-- `vite.config.ts` - Vite configuration with React, Tailwind CSS v4, and Figma Make plugins plus the `@` alias for `src`
-- `.mise.toml` - Toolchain versions for Node.js and pnpm
+- `src/main.tsx` — точка входа React; импортирует `src/index.css` и монтирует `src/App.tsx` в элемент `#root`
+- `src/App.tsx` — основной компонент приложения и стандартная отправная точка для работы с UI
+- `src/index.css` — глобальная точка входа CSS и импорт Tailwind CSS v4
+- `index.html` — HTML-оболочка Vite, содержащая элемент `#root` и загружающая `src/main.tsx`
+- `package.json` — зависимости проекта и скрипты Vite для сборки, разработки, предпросмотра и форматирования
+- `vite.config.ts` — конфигурация Vite с плагинами React, Tailwind CSS v4 и Figma Make, а также алиасом `@` для `src`
+- `.mise.toml` — версии инструментов для Node.js и pnpm
 
-## Dependencies
+## Зависимости
 
-- Runtime: React 19 and React DOM 19
-- Styling: Tailwind CSS v4 with the `@tailwindcss/vite` plugin
-- Build tooling: Vite 8, TypeScript 5.7, and `@vitejs/plugin-react`
+- Runtime: React 19 и React DOM 19
+- Styling: Tailwind CSS v4 с плагином `@tailwindcss/vite`
+- Build tooling: Vite 8, TypeScript 5.7 и `@vitejs/plugin-react`
 - Formatting: oxfmt
 
-## Styling
+## Стилизация
 
-This project uses **Tailwind CSS v4** through the `@tailwindcss/vite` plugin configured in `vite.config.ts`. `src/index.css` imports Tailwind with `@import 'tailwindcss';`. Use Tailwind utility classes directly in JSX and put global CSS or Tailwind v4 theme customization in `src/index.css`. This scaffold does not need a Tailwind config file or PostCSS config.
+В этом проекте используется **Tailwind CSS v4** через плагин `@tailwindcss/vite`, настроенный в `vite.config.ts`. `src/index.css` импортирует Tailwind строкой `@import 'tailwindcss';`. Используйте утилитарные классы Tailwind напрямую в JSX, а глобальный CSS или настройку темы Tailwind v4 размещайте в `src/index.css`. Для этого каркаса не требуются файлы конфигурации Tailwind или PostCSS.
 
-`src/main.tsx` imports `src/index.css`, so global font wiring belongs in `src/index.css`. Keep CSS `@import` statements first, then add any `@font-face` rules and font-family defaults there.
+`src/main.tsx` импортирует `src/index.css`, поэтому глобальное подключение шрифтов должно находиться в `src/index.css`. Сначала размещайте директивы CSS `@import`, а затем добавляйте туда правила `@font-face` и значения `font-family` по умолчанию.
 
-Tailwind emits utility classes in `@layer utilities`, and CSS outside any cascade layer overrides every layer regardless of specificity. Put global element styles, such as resets and defaults for `body`, headings, `button`, or `input`, inside `@layer base { ... }` so utility classes on those elements still apply. Tailwind's Preflight already applies `box-sizing: border-box`, removes default margins, and sets `font: inherit` on form controls, so do not repeat those rules.
+Tailwind генерирует утилитарные классы в слое `@layer utilities`, а CSS вне любого каскадного слоя переопределяет каждый слой независимо от специфичности. Размещайте глобальные стили элементов — такие как сбросы и значения по умолчанию для `body`, заголовков, `button` или `input` — внутри `@layer base { ... }`, чтобы утилитарные классы на этих элементах продолжали применяться. Preflight в Tailwind уже применяет `box-sizing: border-box`, убирает отступы по умолчанию и задаёт `font: inherit` для элементов форм, поэтому не повторяйте эти правила.
 
-## Code quality
+## Качество кода
 
-- Use double quotes for strings containing apostrophes (`"We're here to help"`), or escape them in single-quoted strings. An unescaped apostrophe in a single-quoted string breaks the build.
-- Ensure JSX tags are closed and braces are balanced.
-- Export components as default exports.
+- Используйте двойные кавычки для строк с апострофами (`"We're here to help"`) или экранируйте их в строках с одинарными кавычками. Неэкранированный апостроф в строке с одинарными кавычками ломает сборку.
+- Следите за тем, чтобы теги JSX были закрыты, а скобки — сбалансированы.
+- Экспортируйте компоненты как экспорты по умолчанию.
+```[cite: 13]
