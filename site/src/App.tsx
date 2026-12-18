@@ -107,20 +107,46 @@ export default function App() {
   const editor = useRef<HTMLDivElement>(null)
   const resumePanel = useRef<HTMLElement>(null)
   const vacancyPanel = useRef<HTMLElement>(null)
+  const noticeTimer = useRef<number | null>(null)
+  const analyzeTimer = useRef<number | null>(null)
 
   const [analysis, setAnalysis] = useState<AnalysisResult>(() => analyzeResume('', DEFAULT_VACANCY_TEXT))
-  const [baselineScore, setBaselineScore] = useState<number | null>(null)
+  const [lastCheckedScore, setLastCheckedScore] = useState<number | null>(null)
+  const [checkedDelta, setCheckedDelta] = useState(0)
+  const [hasUncheckedEdits, setHasUncheckedEdits] = useState(false)
+
+  const dismissNotice = useCallback(() => {
+    if (noticeTimer.current !== null) {
+      window.clearTimeout(noticeTimer.current)
+      noticeTimer.current = null
+    }
+    setNotice('')
+  }, [])
 
   const notify = useCallback((message: string) => {
+    if (noticeTimer.current !== null) {
+      window.clearTimeout(noticeTimer.current)
+    }
     setNotice(message)
-    window.setTimeout(() => setNotice(''), 3500)
+    noticeTimer.current = window.setTimeout(() => {
+      noticeTimer.current = null
+      setNotice('')
+    }, 3500)
+  }, [])
+
+  // Очистка активных таймеров при размонтировании компонента
+  useEffect(() => {
+    return () => {
+      if (noticeTimer.current !== null) window.clearTimeout(noticeTimer.current)
+      if (analyzeTimer.current !== null) window.clearTimeout(analyzeTimer.current)
+    }
   }, [])
 
   const recalculate = useCallback((customVacancyText?: string) => {
     const resumeText = editor.current?.innerText ?? ''
     const result = analyzeResume(resumeText, customVacancyText ?? vacancyText)
     setAnalysis(result)
-    setBaselineScore(prev => (prev === null ? result.overallScore : prev))
+    setLastCheckedScore(prev => (prev === null ? result.overallScore : prev))
     return result
   }, [vacancyText])
 
@@ -141,15 +167,23 @@ export default function App() {
   }
 
   function analyze() {
-    const previous = analysis.overallScore
+    if (analyzeTimer.current !== null) {
+      window.clearTimeout(analyzeTimer.current)
+    }
     setBusy(true)
-    window.setTimeout(() => {
+    analyzeTimer.current = window.setTimeout(() => {
+      analyzeTimer.current = null
       const next = recalculate()
-      setBaselineScore(previous)
+      const delta = lastCheckedScore !== null ? next.overallScore - lastCheckedScore : 0
+      setCheckedDelta(delta)
+      setLastCheckedScore(next.overallScore)
+      setHasUncheckedEdits(false)
       setBusy(false)
       setAnalyzed(true)
       setSaved(true)
-      notify(`Анализ обновлён: Overall Score ${next.overallScore}/100`)
+
+      const deltaSuffix = delta > 0 ? ` (+${delta} к прошлой проверке)` : delta < 0 ? ` (${delta} к прошлой проверке)` : ''
+      notify(`Анализ обновлён: Overall Score ${next.overallScore}/100${deltaSuffix}`)
     }, 450)
   }
 
@@ -177,6 +211,7 @@ export default function App() {
       if (list) list.appendChild(item)
       else root.appendChild(item)
       setSaved(false)
+      setHasUncheckedEdits(true)
       selectTab('resume')
       recalculate()
       notify('Шаблон добавлен — замените [X%] на реальные цифры для роста оценки')
@@ -199,6 +234,7 @@ export default function App() {
         }
       }
       setSaved(false)
+      setHasUncheckedEdits(true)
       selectTab('resume')
       recalculate()
       notify(`Добавлено в резюме: ${rec.action.skills.join(', ')}. Проверьте соответствие вашему опыту.`)
@@ -211,6 +247,7 @@ export default function App() {
       section.innerHTML = '<h3>О СЕБЕ</h3><p>Специализируюсь на продуктовых задачах: связываю цели бизнеса с потребностями пользователей и довожу решения от гипотезы до запуска.</p>'
       root.insertBefore(section, root.children[2] ?? null)
       setSaved(false)
+      setHasUncheckedEdits(true)
       selectTab('resume')
       recalculate()
       notify('Раздел «О себе» добавлен — адаптируйте формулировку под себя')
@@ -229,7 +266,9 @@ export default function App() {
   }
 
   const score = analysis.overallScore
-  const scoreDelta = baselineScore !== null ? score - baselineScore : 0
+  const scoreDelta = hasUncheckedEdits && lastCheckedScore !== null
+    ? score - lastCheckedScore
+    : checkedDelta
 
   return (
     <div className="app-shell">
@@ -341,7 +380,11 @@ export default function App() {
                   ref={editor}
                   contentEditable
                   suppressContentEditableWarning
-                  onInput={() => { setSaved(false); recalculate() }}
+                  onInput={() => {
+                    setSaved(false)
+                    setHasUncheckedEdits(true)
+                    recalculate()
+                  }}
                   spellCheck={false}
                   role="textbox"
                   aria-label="Редактор резюме"
@@ -361,7 +404,14 @@ export default function App() {
                 <p className="vacancy-company">{company} · Продуктовая команда</p>
                 <label>
                   Описание и требования
-                  <textarea value={vacancyText} onChange={e => { setVacancyText(e.target.value); setSaved(false) }} />
+                  <textarea
+                    value={vacancyText}
+                    onChange={e => {
+                      setVacancyText(e.target.value)
+                      setSaved(false)
+                      setHasUncheckedEdits(true)
+                    }}
+                  />
                 </label>
                 <div className="vacancy-note">
                   <Icon name="help" size={17} />Вставьте любые требования — анализатор выделит ключевые термины и сверит их с резюме.
@@ -502,7 +552,7 @@ export default function App() {
         <div className="toast" role="status">
           <span><Icon name="check" size={15} /></span>
           {notice}
-          <button aria-label="Закрыть уведомление" onClick={() => setNotice('')}><Icon name="close" size={14} /></button>
+          <button aria-label="Закрыть уведомление" onClick={dismissNotice}><Icon name="close" size={14} /></button>
         </div>
       )}
 
@@ -528,7 +578,17 @@ export default function App() {
                 <p>Укажите вакансию, с которой будем сравнивать резюме.</p>
                 <label>Должность<input value={vacancy} onChange={e => setVacancy(e.target.value)} /></label>
                 <label>Компания<input value={company} onChange={e => setCompany(e.target.value)} /></label>
-                <label>Требования<textarea value={vacancyText} onChange={e => setVacancyText(e.target.value)} /></label>
+                <label>
+                  Требования
+                  <textarea
+                    value={vacancyText}
+                    onChange={e => {
+                      setVacancyText(e.target.value)
+                      setSaved(false)
+                      setHasUncheckedEdits(true)
+                    }}
+                  />
+                </label>
                 <button
                   className="button primary modal-submit"
                   onClick={() => {
