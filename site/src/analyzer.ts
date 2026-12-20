@@ -46,39 +46,68 @@ interface SkillEntry {
   patterns: string[]
 }
 
-// Базовый словарь популярных навыков с поддержкой синонимов (RU + EN)
+// Словарь навыков с поддержкой синонимов (RU + EN)
 const SKILL_DICTIONARY: SkillEntry[] = [
   // Дизайн и продукт
   { label: 'Figma', patterns: ['figma', 'фигм'] },
-  { label: 'UX Research', patterns: ['ux research', 'ux-исследован', 'ux исследован', 'пользовательск исследован', 'глубинн интервью', 'юзабилити'] },
+  { label: 'UX Research', patterns: ['ux research', 'ux-исследован', 'ux исследован', 'пользовательские исследован', 'пользовательских исследован', 'глубинные интервью', 'глубинных интервью', 'юзабилити'] },
   { label: 'UI Design', patterns: ['ui design', 'ui-дизайн', 'ui дизайн', 'ui-макет', 'интерфейс'] },
   { label: 'Прототипирование', patterns: ['прототипирован', 'прототип', 'prototyping', 'wirefram', 'вайрфрейм'] },
   { label: 'Дизайн-системы', patterns: ['дизайн-систем', 'дизайн систем', 'design system'] },
   { label: 'A/B-тестирование', patterns: ['a/b', 'ab-тест', 'ab тест', 'а/б-тест', 'а/б тест', 'сплит-тест'] },
-  { label: 'Продуктовая аналитика', patterns: ['продуктов аналитик', 'product analytics', 'метрик продукт', 'amplitude', 'mixpanel'] },
-  { label: 'User Flow', patterns: ['user flow', 'пользовательск сценар', 'cjm', 'customer journey'] },
+  { label: 'Продуктовая аналитика', patterns: ['продуктовая аналитик', 'продуктовой аналитик', 'продуктовую аналитик', 'продуктов аналитик', 'product analytics', 'метрик продукт', 'amplitude', 'mixpanel'] },
+  { label: 'User Flow', patterns: ['user flow', 'пользовательские сценар', 'пользовательских сценар', 'cjm', 'customer journey'] },
   { label: 'Auto Layout', patterns: ['auto layout', 'автолейаут'] },
   { label: 'CustDev', patterns: ['custdev', 'кастдев', 'customer development'] },
   { label: 'Adobe Photoshop', patterns: ['photoshop', 'фотошоп'] },
-  // Разработка и ML / Data
+
+  // Data Science & Classic ML
   { label: 'Python', patterns: ['python', 'питон'] },
+  { label: 'SQL', patterns: ['sql', 'postgresql', 'postgres', 'mysql', 'tsql', 'pl/sql'] },
+  { label: 'Pandas', patterns: ['pandas'] },
+  { label: 'NumPy', patterns: ['numpy'] },
+  { label: 'Polars', patterns: ['polars'] },
+  { label: 'Jupyter', patterns: ['jupyter', 'jupyterhub', 'jupyter notebook'] },
+  { label: 'Matplotlib / Seaborn', patterns: ['matplotlib', 'seaborn', 'plotly'] },
+  { label: 'scikit-learn', patterns: ['scikit-learn', 'sklearn'] },
+  { label: 'XGBoost', patterns: ['xgboost'] },
+  { label: 'LightGBM', patterns: ['lightgbm'] },
+  { label: 'CatBoost', patterns: ['catboost'] },
+  { label: 'Machine Learning', patterns: ['machine learning', 'машинное обучен', 'машинного обучен', 'машинном обучен', 'классического ml', 'классическом ml', 'classic ml', 'ml'] },
+  { label: 'Feature Engineering', patterns: ['feature engineering', 'инжиниринг признак', 'отбор признак'] },
+  { label: 'EDA', patterns: ['eda', 'разведочный анализ', 'разведочного анализ'] },
+  { label: 'PyTorch', patterns: ['pytorch'] },
+  { label: 'TensorFlow', patterns: ['tensorflow', 'keras'] },
+  { label: 'Computer Vision', patterns: ['computer vision', 'компьютерное зрен', 'компьютерного зрен', 'opencv', 'сегментац'] },
+  { label: 'NLP', patterns: ['nlp', 'обработка естественного язык', 'обработки естественного язык', 'llm', 'transformers'] },
+  { label: 'PySpark / Spark', patterns: ['pyspark', 'spark'] },
+  { label: 'Airflow', patterns: ['airflow'] },
+  { label: 'MLflow', patterns: ['mlflow'] },
+  { label: 'MLOps', patterns: ['mlops'] },
+  { label: 'ClickHouse', patterns: ['clickhouse'] },
+  { label: 'Power BI', patterns: ['power bi', 'powerbi'] },
+  { label: 'Tableau', patterns: ['tableau'] },
+  { label: 'Excel', patterns: ['excel'] },
+
+  // Разработка и инфраструктура
   { label: 'Java', patterns: ['java'] },
+  { label: 'C++', patterns: ['c++'] },
+  { label: 'Go', patterns: ['golang'] },
   { label: 'TypeScript', patterns: ['typescript', 'ts'] },
   { label: 'JavaScript', patterns: ['javascript', 'js'] },
   { label: 'React', patterns: ['react'] },
   { label: 'HTML / CSS', patterns: ['html', 'css'] },
-  { label: 'SQL', patterns: ['sql', 'postgresql', 'postgres', 'mysql', 'clickhouse'] },
+  { label: 'FastAPI', patterns: ['fastapi'] },
+  { label: 'Django', patterns: ['django'] },
+  { label: 'Flask', patterns: ['flask'] },
+  { label: 'REST API', patterns: ['rest api', 'restful'] },
+  { label: 'GraphQL', patterns: ['graphql'] },
   { label: 'Git', patterns: ['git', 'github', 'gitlab'] },
   { label: 'Docker', patterns: ['docker', 'докер'] },
-  { label: 'PyTorch', patterns: ['pytorch'] },
-  { label: 'TensorFlow', patterns: ['tensorflow'] },
-  { label: 'scikit-learn', patterns: ['scikit-learn', 'sklearn'] },
-  { label: 'LightGBM', patterns: ['lightgbm', 'catboost', 'xgboost'] },
-  { label: 'Machine Learning', patterns: ['machine learning', 'машинн обучен', 'ml'] },
-  { label: 'Computer Vision', patterns: ['computer vision', 'компьютерн зрен', 'opencv', 'сегментац'] },
-  { label: 'NLP', patterns: ['nlp', 'обработк естественн язык', 'llm'] },
-  { label: 'FastAPI', patterns: ['fastapi'] },
-  { label: 'REST API', patterns: ['rest api', 'restful', 'api'] },
+  { label: 'Kubernetes', patterns: ['kubernetes', 'k8s'] },
+  { label: 'Linux', patterns: ['linux', 'bash'] },
+  { label: 'Kafka', patterns: ['kafka'] },
+  { label: 'Redis', patterns: ['redis'] },
   { label: 'Agile / Scrum', patterns: ['agile', 'scrum', 'kanban', 'jira'] },
 ]
 
@@ -96,15 +125,47 @@ const WEAK_PHRASES = [
   'пунктуальн', 'исполнительн', 'участвовал в', 'занимался ', 'работал с ',
 ]
 
+// Метрики оценки качества моделей, методы валидации и аналитические коэффициенты —
+// это теоретические понятия, а не самостоятельные hard-skill теги в списке навыков.
+const METRIC_AND_CONCEPT_TERMS = new Set([
+  'accuracy', 'precision', 'recall', 'f1', 'f1-score', 'f-score',
+  'roc', 'auc', 'roc-auc', 'auc-roc', 'pr-auc', 'ap', 'map',
+  'rmse', 'mae', 'mse', 'mape', 'smape', 'r2', 'r^2', 'logloss', 'log-loss',
+  'gini', 'iou', 'dice', 'bleu', 'rouge', 'ndcg', 'mrr', 'perplexity',
+  'ks', 'psi', 'csi', 'ctr', 'cr', 'ltv', 'arpu', 'cac', 'roi', 'kpi', 'sla', 'slo',
+  'train', 'test', 'val', 'valid', 'validation', 'split', 'train/test',
+  'cross-validation', 'kfold', 'k-fold', 'holdout', 'overfitting', 'underfitting',
+  'offline', 'online', 'offline/online',
+])
+
 const STOP_EN_WORDS = new Set([
   'and', 'the', 'for', 'with', 'from', 'that', 'this', 'have', 'will', 'your',
   'years', 'year', 'experience', 'team', 'work', 'senior', 'middle', 'junior',
-  'product', 'designer', 'manager', 'developer', 'engineer', 'lead', 'b2b', 'saas',
+  'intern', 'internship', 'product', 'designer', 'manager', 'developer', 'engineer',
+  'analyst', 'scientist', 'lead', 'b2b', 'b2c', 'saas', 'classic', 'classical',
+  'end-2-end', 'end-to-end', 'e2e', 'telegram', 'remote', 'hybrid', 'office',
+  'full-time', 'part-time', 'hr', 'it', 'cv', 'ml', 'ai', 'dl', 'ds',
+  'data', 'science', 'model', 'models', 'metric', 'metrics',
+  'feature', 'features', 'engineering', 'analysis', 'analytics',
+  'design', 'system', 'systems', 'research', 'solution', 'solutions',
+  'pipeline', 'pipelines', 'production', 'project', 'projects', 'business',
+  'user', 'users', 'english', 'upper', 'intermediate', 'advanced', 'basic',
+  'strong', 'good', 'nice', 'plus', 'must', 'soft', 'hard', 'skills', 'skill',
+  'stack', 'tech', 'october', 'november', 'december', 'january', 'february',
+  'march', 'april', 'may', 'june', 'july', 'august', 'september', 'telegraph',
 ])
 
 const GENERIC_RU_PREFIXES = [
-  'опыт', 'знание', 'умение', 'навык', 'высшее', 'работа', 'желательно',
+  'опыт', 'знание', 'знания', 'умение', 'навык', 'высшее', 'работа', 'желательно',
   'будет плюсом', 'ищем', 'требуется', 'обязательно', 'от ', 'до ', 'более',
+  'понимание', 'готовность', 'обучение', 'уверенное', 'владение', 'способность',
+  'базовые', 'основы', 'метрик', 'метод', 'выбор', 'сбор', 'улучшение',
+  'составление', 'пиши', 'длительность', 'формат', 'график',
+]
+
+const NON_SKILL_RU_SUBSTRINGS = [
+  'метрик', 'валидац', 'пониман', 'готовност', 'обучен', 'рекрутер',
+  'стажировк', 'часов', 'недел', 'месяц', 'курс', 'очной', 'телеграм', 'telegram',
 ]
 
 function normalize(text: string): string {
@@ -135,6 +196,39 @@ function containsPattern(normalizedText: string, pattern: string): boolean {
   return regex.test(normalizedText)
 }
 
+function isNonSkillToken(rawToken: string): boolean {
+  const normTok = normalize(rawToken)
+  if (normTok.length < 2) return true
+  if (STOP_EN_WORDS.has(normTok) || METRIC_AND_CONCEPT_TERMS.has(normTok)) return true
+
+  // Проверяем составные токены через "/" или "-" (например, train/test, offline/online, ROC-AUC, end-2-end)
+  const parts = normTok.split(/[/-]/).filter(Boolean)
+  if (parts.length > 1) {
+    const allNonSkills = parts.every(
+      p => STOP_EN_WORDS.has(p) || METRIC_AND_CONCEPT_TERMS.has(p) || /^\d+$/.test(p)
+    )
+    if (allNonSkills) return true
+  }
+
+  return false
+}
+
+function sanitizeForFallback(vacancyText: string): string {
+  return vacancyText
+    // Убираем ссылки, email и @username рекрутеров
+    .replace(/https?:\/\/\S+/gi, ' ')
+    .replace(/\bt\.me\/\S+/gi, ' ')
+    .replace(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi, ' ')
+    .replace(/@[a-z0-9_.-]+/gi, ' ')
+    // Убираем перечисления метрик качества и методов валидации, чтобы не принимать их за hard skills
+    .replace(
+      /(?:понимание\s+)?(?:основных\s+)?метрик[а-я]*(?:\s+(?:качества|оценки|модел[а-я]*|ml|обучения|бизнеса|классификации|регрессии)){0,3}\s*[:—-][^;\n.]+/gi,
+      ' '
+    )
+    .replace(/(?:метод[а-я]*|способов)\s+валидации\s*[:—-][^;\n.]+/gi, ' ')
+    .replace(/выбор\s+offline\/online\s+метрик/gi, ' ')
+}
+
 function extractVacancySkills(vacancyText: string): Array<{ label: string; patterns: string[] }> {
   const normVacancy = normalize(vacancyText)
   if (!normVacancy) return []
@@ -151,8 +245,12 @@ function extractVacancySkills(vacancyText: string): Array<{ label: string; patte
     }
   }
 
+  const sanitizedText = sanitizeForFallback(vacancyText)
+
   // 2. Fallback: извлекаем перечисления после "Важно:", "Требования:", "Стек:" и т.п.
-  const cueMatch = vacancyText.match(/(?:важно|требования|навыки|стек|инструменты|requirements|skills|stack)\s*[:—-]\s*([^\n]+(?:\n[^\n]+)?)/i)
+  const cueMatch = sanitizedText.match(
+    /(?:важно|требования|навыки|стек|инструменты|requirements|skills|stack)\s*[:—-]\s*([^\n]+(?:\n[^\n]+)?)/i
+  )
   if (cueMatch?.[1]) {
     const rawItems = cueMatch[1]
       .split(/[,;•\n]|(?:\s+и\s+)|(?:\s+или\s+)/i)
@@ -164,6 +262,8 @@ function extractVacancySkills(vacancyText: string): Array<{ label: string; patte
       const wordCount = normItem.split(' ').length
       if (wordCount > 3) continue
       if (GENERIC_RU_PREFIXES.some(prefix => normItem.startsWith(prefix))) continue
+      if (NON_SKILL_RU_SUBSTRINGS.some(sub => normItem.includes(sub))) continue
+      if (isNonSkillToken(item)) continue
       if (Array.from(coveredTokens).some(tok => normItem.includes(tok) || tok.includes(normItem))) continue
 
       const stem = normItem
@@ -176,11 +276,17 @@ function extractVacancySkills(vacancyText: string): Array<{ label: string; patte
     }
   }
 
-  // 3. Fallback: подхватываем незнакомые англоязычные техинструменты (например, Kafka, ClickHouse, Redis)
-  const latinTokens = vacancyText.match(/\b[A-Za-z][A-Za-z0-9.+#/-]{1,18}\b/g) ?? []
+  // 3. Fallback: подхватываем незнакомые англоязычные техинструменты (например, Snowflake, GraphQL, dbt),
+  // игнорируя метрики ML, общие английские слова и несобственные существительные в нижнем регистре.
+  const latinTokens = sanitizedText.match(/\b[A-Za-z][A-Za-z0-9.+#/-]{1,18}\b/g) ?? []
   for (const token of latinTokens) {
+    if (isNonSkillToken(token)) continue
+    // Неизвестный латинский токен вне словаря должен выглядеть как название инструмента
+    // (содержать заглавную букву или спецсимвол вроде +, #, .), чтобы не ловить обычные слова
+    const looksLikeToolName = /[A-Z+#.]/.test(token)
+    if (!looksLikeToolName) continue
+
     const normTok = normalize(token)
-    if (normTok.length < 2 || STOP_EN_WORDS.has(normTok)) continue
     if (Array.from(coveredTokens).some(tok => tok === normTok || tok.includes(normTok))) continue
     extracted.push({ label: token, patterns: [normTok] })
     coveredTokens.add(normTok)
@@ -220,7 +326,7 @@ export function analyzeResume(resumeText: string, vacancyText: string): Analysis
   const hasEmail = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(trimmed)
   const hasPhoneOrLink = /(\+?\d[\d\s()-]{8,}|t\.me\/|github\.com|behance\.net|linkedin\.com|https?:\/\/)/i.test(trimmed)
   const hasSummary = /(о себе|профиль|summary|about)/i.test(trimmed)
-  const hasExperience = /(опыт работы|опыт|experience)/i.test(trimmed)
+  const hasExperience = /(опыт работы|опыт|проекты|experience)/i.test(trimmed)
   const hasSkillsSection = /(навыки|стек|технологии|skills)/i.test(trimmed)
   const hasEducation = /(образование|университет|институт|бакалавр|магистр|education|вшэ|дгту|мгу)/i.test(trimmed)
 
@@ -268,7 +374,8 @@ export function analyzeResume(resumeText: string, vacancyText: string): Analysis
   else if (avgSentenceWords > 0) sentencePoints = 15
 
   const shortLines = lines.filter(l => l.length <= 160).length
-  const structureReadabilityPoints = lines.length >= 8 && shortLines / Math.max(1, lines.length) >= 0.7 ? 30 : lines.length >= 4 ? 20 : 10
+  const structureReadabilityPoints =
+    lines.length >= 8 && shortLines / Math.max(1, lines.length) >= 0.7 ? 30 : lines.length >= 4 ? 20 : 10
 
   const clichesFound = WEAK_PHRASES.filter(p => normResume.includes(p))
   const clichePoints = Math.max(0, 20 - clichesFound.length * 7)
@@ -346,7 +453,7 @@ export function analyzeResume(resumeText: string, vacancyText: string): Analysis
   }
 
   if (metricsCount < 2) {
-    const potentialGain = Math.round(((35 - metricsPoints) * 0.35))
+    const potentialGain = Math.round((35 - metricsPoints) * 0.35)
     recommendations.push({
       id: 'add-metrics',
       title: 'Добавьте измеримые результаты',

@@ -180,3 +180,217 @@ mark { background: #f0eafa; color: #8d72b4; }
 @media(max-width: 1000px) { .sidebar { width: 70px; padding: 27px 12px 0; align-items: center; }.brand { font-size: 0; margin: 0 0 30px; }.brand-mark { margin-right: 0; }.workspace, .nav-label, .sidebar-project, .upgrade-card, .help-button, .profile, .nav-count, .tiny-dot { display: none; }nav { width: 44px; }nav button { font-size: 0; gap: 0; padding: 13px; }nav button svg { flex-shrink: 0; }.main-shell { width: calc(100% - 70px); margin-left: 70px; }.toast { left: calc(50% + 35px); }.resume-page { padding: 28px 22px; }.save-status { display: none; }.job-heading { flex-wrap: wrap; gap: 2px; }.job-heading > span { font-size: 7px; }.resume-person h2 { font-size: 22px; } }
 @media(max-width: 780px) { main { padding: 24px 18px; }.work-area { grid-template-columns: 1fr; }.analysis-panel { grid-row: 2; }.analysis-body { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }.match-card { margin-top: 0; }.recommendations { grid-column: 1/-1; margin-top: 0; }.recommendation { display: block; }.analysis-disclaimer { grid-column: 1/-1; margin-top: 0; }.document-toolbar { align-items: start; }.toolbar-actions { gap: 5px; }.button { padding: 8px; }.key-hint { display: none; }.document-title h2 { font-size: 12px; gap: 5px; }.document-icon { display: none; }.draft { display: none; }.resume-page { min-height: 790px; padding: 32px; }.editor-footer { flex-wrap: nowrap; }.page-heading h1 { font-size: 20px; }.page-heading p { font-size: 10px; }.topbar { padding: 0 18px; }.topbar-right { gap: 8px; }.topbar-right .icon-button { display: none; } }
 @media(max-width: 520px) { .sidebar { display: none; }.main-shell { width: 100%; margin: 0; }.breadcrumbs { gap: 8px; font-size: 10px; }.topbar { height: 54px; }.page-heading h1 { font-size: 19px; max-width: 290px; }.eyebrow { font-size: 7px; }.page-heading p { line-height: 1.8; max-width: 280px; }.document-title p { font-size: 8px; }.toolbar-actions .button { font-size: 9px; gap: 5px; }.secondary svg { display: none; }.resume-page { padding: 28px 23px; font-size: 9px; }.resume-person h2 { font-size: 23px; }.resume-contacts { font-size: 7px; }.analysis-body { grid-template-columns: 1fr; }.recommendations, .analysis-disclaimer { grid-column: auto; }.score-card { padding: 18px 18px 0; }.editor-footer { font-size: 6px; padding: 12px; }.workspace-footer > span:last-child { display: none; }.toast { left: 16px; right: 16px; bottom: 16px; transform: none; min-width: 0; font-size: 10px; }.modal { padding: 24px; }.modal h2 { font-size: 20px; } }
+/* --- Мои резюме: список, добавление нового резюме и сохранение --- */
+.sidebar-project > button { overflow: hidden; }
+.sidebar-project .recent-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; text-align: left; }
+.sidebar-project > button.active-recent { color: #7050c5; font-weight: 550; }
+.sidebar-project > button.active-recent .project-dot { background: var(--accent); }
+
+.new-resume-trigger {
+  margin-top: 20px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  border: 1.5px dashed #cbbbe9;
+  background: #faf7fe;
+  color: #6d4ec4;
+  font-size: 12px;
+  font-weight: 600;
+}
+.new-resume-trigger:hover {
+  background: #f1eafc;
+  border-color: #9e82da;
+  color: #5d3eb5;
+}
+
+.resume-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+  max-height: 290px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.resume-list-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+.resume-list-row .resume-list-item {
+  margin-top: 0;
+  flex: 1;
+  min-width: 0;
+}
+.resume-list-row.active .resume-list-item {
+  border-color: #b79ee6;
+  background: #faf7fe;
+}
+.resume-item-meta {
+  min-width: 0;
+  flex: 1;
+}
+.resume-item-meta strong {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.preset-badge, .active-badge {
+  font-size: 9px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  line-height: 1.2;
+}
+.preset-badge {
+  background: #f3f1f8;
+  color: #7b728c;
+  border: 1px solid #e4dff0;
+}
+.active-badge {
+  background: #ede6fb;
+  color: #6c4bc4;
+  border: 1px solid #dacdf5;
+}
+
+.resume-delete-btn {
+  flex-shrink: 0;
+  width: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ece8f3;
+  border-radius: 8px;
+  background: #fff;
+  color: #a095ad;
+}
+.resume-delete-btn:hover {
+  border-color: #f2c9cc;
+  background: #fef5f6;
+  color: #c84b55;
+}
+
+.new-resume-form {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.new-resume-form label {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+  color: #6b617a;
+}
+.new-resume-form input, .new-resume-form textarea {
+  border: 1px solid #e5dfef;
+  border-radius: 7px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #342e3d;
+  background: #fdfcfe;
+}
+.new-resume-form textarea {
+  min-height: 110px;
+  height: 110px;
+}
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 4px;
+  background: #f5f2fa;
+  border-radius: 8px;
+}
+.mode-switch button {
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #7c708d;
+}
+.mode-switch button.selected {
+  background: #fff;
+  color: #5e42b5;
+  font-weight: 600;
+  box-shadow: 0 1px 3px #2d1f4d14;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.form-actions .button {
+  flex: 1;
+  justify-content: center;
+}
+
+/* --- Печать напрямую со страницы (Ctrl+P) повторяет вид резюме --- */
+@media print {
+  @page { size: A4; margin: 14mm 16mm; }
+  .sidebar, .topbar, .page-heading, .document-toolbar, .panel-tabs, .editor-hint,
+  .editor-footer, .vacancy-editor, .analysis-panel, .workspace-footer, .toast, .modal-backdrop {
+    display: none !important;
+  }
+  .main-shell, main, .work-area, .editor-stack, .editor-panel {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    display: block !important;
+  }
+  .resume-page {
+    padding: 0 !important;
+    font-size: 12px !important;
+  }
+  mark, .inserted-text {
+    background: transparent !important;
+    color: inherit !important;
+    padding: 0 !important;
+  }
+}
+/* --- Вакансии: верхняя панель редактора и кнопка редактирования в списке --- */
+.vacancy-editor-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.vacancy-editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.button.compact {
+  min-height: 32px;
+  padding: 6px 10px;
+  font-size: 11px;
+}
+.resume-action-btn {
+  flex-shrink: 0;
+  width: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ece8f3;
+  border-radius: 8px;
+  background: #fff;
+  color: #8c829d;
+}
+.resume-action-btn:hover {
+  border-color: #cbbbe9;
+  background: #f7f3fd;
+  color: #6d4ec4;
+}
