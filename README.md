@@ -58,8 +58,6 @@ $$\text{Overall Score} = \text{round}(0.20 \cdot \text{Structure} + 0.35 \cdot \
 
 Проект фронтенда находится в директории `site/`.
 
-### Вариант 1: npm (основной для локальной работы)
-
 ```bash
 cd site
 
