@@ -56,17 +56,28 @@ $$\text{Overall Score} = \text{round}(0.20 \cdot \text{Structure} + 0.35 \cdot \
 
 ## Локальный запуск
 
+Проект фронтенда находится в директории `site/`.
+
+### Вариант 1: npm (основной для локальной работы)
+
 ```bash
-# Установка зависимостей
-pnpm install
+cd site
+
+# Установка зависимостей (воспроизводимая по package-lock.json)
+npm ci
 
 # Запуск dev-сервера
-pnpm dev
+npm run dev
+
+# Проверка типов TypeScript
+npx tsc --noEmit
 
 # Сборка production-версии
-pnpm build
-```
+npm run build
 
+# Локальный предпросмотр собранного проекта (для замеров Lighthouse)
+npm run preview
+```
 ---
 
 ## Планы развития (после MVP)
